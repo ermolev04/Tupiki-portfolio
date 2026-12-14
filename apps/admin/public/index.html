@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Тупики · Админка</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><link rel="stylesheet" href="/style.css"></head>
+<body>
+<header><div><strong>ТУПИКИ</strong><span>Компьютерная админка</span></div><div><button id="refresh">Обновить</button><button id="logout">Выйти</button></div></header>
+<nav>
+<button data-tab="points" class="active">Точки</button><button data-tab="requests">Заявки</button><button data-tab="zones">Территории</button><button data-tab="global">Общий пулл</button><button data-tab="logs">Логи</button><button data-tab="users" id="usersTab" class="hidden">Пользователи</button>
+</nav>
+<main>
+<section id="points" class="tab active"><div class="toolbar"><h1>Одобренные точки</h1><button id="newPoi" class="primary">Поставить точку</button></div><input id="pointSearch" placeholder="Название или ID"><div id="pointList" class="cards"></div></section>
+<section id="requests" class="tab"><div class="toolbar"><h1>Заявки</h1><select id="requestFilter"><option value="all">Все</option><option value="pending">Новые</option><option value="approved">Одобренные</option><option value="rejected">Отклонённые</option></select></div><input id="requestSearch" placeholder="Название или ID"><div id="requestList" class="cards"></div></section>
+<section id="zones" class="tab"><h1>Территории спавна</h1><p>Кликайте по карте, чтобы добавить вершины полигона. Приоритет выше — территория важнее при пересечении.</p>
+<div class="zoneLayout"><aside><button id="newZone" class="primary">Новая территория</button><div id="zoneList"></div></aside><div class="zoneEditor">
+<div class="formGrid"><label>Название<input id="zoneName"></label><label>Приоритет<input id="zonePriority" type="number" value="0"></label><label class="check"><input id="zoneEnabled" type="checkbox" checked> Территория включена</label></div>
+<div id="zoneMap" class="map"></div><div class="toolbar"><span id="zoneVertices">Вершин: 0</span><button id="clearZone">Очистить полигон</button><button id="deleteZone" class="danger">Удалить территорию</button></div>
+<div class="poolPreset"><select id="poolPreset"></select><button id="loadPreset">Загрузить готовый пулл</button></div><div id="zonePools"></div><button id="saveZone" class="primary wide">Сохранить территорию и пуллы</button></div></div></section>
+<section id="global" class="tab"><h1>Общемировой пулл</h1><p>Используется вне нарисованных территорий и как запасной вариант для пустых категорий. Подходящий — 80%, нейтральный — 15%, неподходящий — 5%.</p><div id="globalPools"></div><button id="saveGlobal" class="primary wide">Сохранить общемировой пулл</button></section>
+<section id="logs" class="tab"><h1>Логи действий</h1>
+<div class="logFilters">
+  <select id="logAction"><option value="">Все события</option></select>
+  <input id="logPlayer" list="playerSuggest" placeholder="Все игроки · ник, почта или #ID" autocomplete="off">
+  <datalist id="playerSuggest"></datalist>
+  <label>От<input id="logFrom" type="datetime-local"></label>
+  <label>До<input id="logTo" type="datetime-local"></label>
+  <button id="logApply" class="primary">Показать</button>
+</div>
+<p class="hint">До 500 последних записей по выбранным фильтрам. Координаты прогулок сюда не записываются. У боев есть кнопка «Бой» с подробным разбором.</p>
+<div id="logList"></div></section>
+<section id="users" class="tab"><h1>Пользователи и роли</h1><p>Модераторы работают с заявками и территориями. Роли назначает только суперадминистратор.</p><div id="userList" class="cards"></div></section>
+</main>
+<dialog id="poiDialog"><form id="poiForm"><h2 id="poiFormTitle">Новая точка</h2><input type="hidden" id="poiId">
+<div class="formGrid"><label>Название<input id="poiName" required maxlength="80"></label><label>Тип<select id="poiType"><option value="supply">Покестоп</option><option value="dungeon">Данж</option></select></label></div>
+<label>Описание<textarea id="poiDescription" maxlength="500"></textarea></label><div id="poiMap" class="map small"></div>
+<div class="formGrid"><label>Широта<input id="poiLat" type="number" step="any" required></label><label>Долгота<input id="poiLon" type="number" step="any" required></label></div>
+<label>Фотография<input id="poiPhoto" type="file" accept="image/jpeg,image/png,image/webp"></label><img id="poiPreview" class="photo hidden" alt="Фото точки">
+<div id="dungeonEditor" class="hidden"><h3>Боссы по циклу</h3><p>Каждый день в 12:00 МСК выбирается следующий босс. Для каждого задайте уровень, усиление и взвешенный пулл наград.</p><div id="bossList"></div><button type="button" id="addBoss">Добавить босса</button></div>
+<div class="toolbar"><button type="button" id="closePoi">Отмена</button><button type="submit" class="primary">Сохранить</button></div></form></dialog>
+<dialog id="quickDialog"><h2>Быстрый выбор покемонов</h2><input id="quickSearch" placeholder="Поиск по названию" autofocus>
+<div class="formGrid"><label>Мин. уровень<input id="quickMin" type="number" min="1" max="100" value="2"></label><label>Макс. уровень<input id="quickMax" type="number" min="1" max="100" value="5"></label><label>Вес<input id="quickWeight" type="number" min="0.0001" step="any" value="1"></label></div>
+<div id="quickList" class="quickGrid"></div><div class="toolbar"><span id="quickCount">Выбрано: 0</span><button id="closeQuick">Отмена</button><button id="addQuick" class="primary">Добавить выбранных</button></div></dialog>
+<dialog id="battleDialog"><div id="battleView"></div><div class="toolbar"><button id="closeBattle">Закрыть</button></div></dialog>
+<div id="toast"></div><div id="login" class="login"><form id="loginForm"><h1>Вход в админку</h1><label>Почта<input id="loginEmail" type="email" required></label><label>Пароль<input id="loginPassword" type="password" required></label><button class="primary wide">Войти</button><p id="loginError"></p></form></div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script src="/app.js"></script></body></html>

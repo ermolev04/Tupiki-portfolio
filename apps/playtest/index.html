@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Тупики · тестовая площадка</title><link rel="stylesheet" href="/style.css"></head>
+<body><main>
+<header><span class="badge">ЛОКАЛЬНЫЙ ПРОТОТИП · 0.1</span><h1>Небольшое приключение<br>начинается рядом.</h1><p>Тестовая площадка серверных механик. Карта города и фоновые прогулки появятся в приложении.</p></header>
+<section id="auth"><h2>Войти в игру</h2><form id="auth-form"><label>Имя<input name="name" autocomplete="nickname" maxlength="40" value="Исследователь"></label><label>Почта<input name="email" type="email" autocomplete="username" required></label><label>Пароль<input name="password" type="password" autocomplete="current-password" minlength="12" required></label><div class="actions"><button name="mode" value="register">Создать аккаунт</button><button name="mode" value="login" class="secondary">Войти</button></div></form></section>
+<section id="game" hidden><div class="bar"><h2 id="profile"></h2><button id="retry" class="secondary">Повторить сохранённую операцию</button><button id="logout" class="secondary">Выйти</button></div><p id="summary"></p><div id="starters" class="cards"></div>
+<div id="world" hidden><div class="actions"><button id="search">Искать рядом</button><button id="step" class="secondary">Тест: пройти 100 м</button><button id="gps" class="secondary">Моя геопозиция</button><button id="refresh" class="secondary">Обновить</button></div><p id="position"></p><h3>Рядом</h3><div id="encounters" class="cards"></div><h3>Коллекция</h3><div id="collection" class="cards"></div></div>
+<div id="battle" hidden></div></section>
+<p id="notice" role="status" aria-live="polite"></p><section><h3>Журнал</h3><ol id="log"></ol></section>
+<footer>Тестовые встречи: четыре вида, уровни 2–5. Реализованы Tackle, Scratch, Growl, Tail Whip. Остальные эффекты пока недоступны.</footer>
+</main><script type="module" src="/app.js"></script></body></html>
